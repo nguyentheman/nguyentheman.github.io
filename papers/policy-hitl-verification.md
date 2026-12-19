@@ -3,6 +3,17 @@ layout: default
 permalink: /papers/policy-hitl-verification/
 ---
 
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
 # Policy-Driven, Human-in-the-Loop Verification Planning with a Knowledge Base Graph
 
 **Author:** nguyentheman
@@ -106,14 +117,14 @@ You can store the graph in NetworkX/SQLite for single-user workflows or Neo4j fo
 
 Six directed edges connect these nodes:
 
-| Edge Type | From \rightarrow To | What It Lets You Do |
+| Edge Type | From $\rightarrow$ To | What It Lets You Do |
 | --- | --- | --- |
-| SPECIFIES | Requirement \rightarrow DesignEntity | Links each requirement to the exact registers, ports, states, or invariants it governs. |
-| COVERS | VPlanItem \rightarrow Requirement | Calculates Spec Coverage automatically: any Requirement with no incoming COVERS edge is a coverage gap; any VPlanItem with no outgoing COVERS edge is an orphan testpoint. |
-| IMPLEMENTS | TestCase \rightarrow VPlanItem | Tracks which approved vPlan items actually have working tests or assertions. |
-| OBSERVES | TestCase \rightarrow DesignEntity | Maps each test or assertion to the RTL signals and registers it drives or checks. |
-| DEPENDS_ON | Artifact \rightarrow Artifact | Stores (path, content_hash) pairs so any file edit automatically flags stale results. |
-| FLAGS | ReviewFinding \rightarrow Requirement \| VPlanItem \| TestCase | Attaches ambiguities, weak checks, or contradictions directly to the affected item for engineer review. |
+| SPECIFIES | Requirement $\rightarrow$ DesignEntity | Links each requirement to the exact registers, ports, states, or invariants it governs. |
+| COVERS | VPlanItem $\rightarrow$ Requirement | Calculates Spec Coverage automatically: any Requirement with no incoming COVERS edge is a coverage gap; any VPlanItem with no outgoing COVERS edge is an orphan testpoint. |
+| IMPLEMENTS | TestCase $\rightarrow$ VPlanItem | Tracks which approved vPlan items actually have working tests or assertions. |
+| OBSERVES | TestCase $\rightarrow$ DesignEntity | Maps each test or assertion to the RTL signals and registers it drives or checks. |
+| DEPENDS_ON | Artifact $\rightarrow$ Artifact | Stores (path, content_hash) pairs so any file edit automatically flags stale results. |
+| FLAGS | ReviewFinding $\rightarrow$ Requirement $\mid$ VPlanItem $\mid$ TestCase | Attaches ambiguities, weak checks, or contradictions directly to the affected item for engineer review. |
 
 ![Knowledge Base Graph showing Requirement, DesignEntity, VPlanItem, TestCase, ReviewFinding, optional VerifiedExperience, and artifact dependency relationships.](/assets/images/policy-hitl-knowledge-graph.svg)
 
@@ -123,13 +134,15 @@ Six directed edges connect these nodes:
 
 Specs, user vPlans, and RTL change constantly. To avoid trusting outdated test results or re-running the entire suite on every small edit, the deterministic engine applies VeriPower's content-hash rule [2]:
 
+$$
 \operatorname{Current}(r, s) \iff q_r = \mathsf{pass} \ \land\ \forall (p, v) \in I_r \cup O_r : h_s(p) \neq \bot \ \land\ h_s(p) = v
+$$
 
-In plain terms, a previous run r is still valid in project state s only if it passed (q_r = \mathsf{pass}) and every input and output file p still has the exact same content hash h_s(p) = v. If you edit one requirement or one RTL file, the engine immediately marks only the connected VPlanItem and TestCase nodes as stale.
+In plain terms, a previous run r is still valid in project state s only if it passed ($q_r = \mathsf{pass}$) and every input and output file p still has the exact same content hash $h_s(p) = v$. If you edit one requirement or one RTL file, the engine immediately marks only the connected VPlanItem and TestCase nodes as stale.
 
 ### 4.3 How Downstream Agents Query the Graph
 
-* When Developing a Testcase: The testcase agent queries the graph for approved VPlanItem nodes that do not have an IMPLEMENTS edge yet. It follows COVERS \rightarrow Requirement \rightarrow SPECIFIES \rightarrow DesignEntity to pull exact register addresses, reset values, access policies, and port widths straight into its prompt, and checks VerifiedExperience for matching interface patterns. Before a new TestCase node is added to the graph, it must pass the full production semantic and simulation validator (not just schema or syntax checks) [5], [6].
+* When Developing a Testcase: The testcase agent queries the graph for approved VPlanItem nodes that do not have an IMPLEMENTS edge yet. It follows COVERS $\rightarrow$ Requirement $\rightarrow$ SPECIFIES $\rightarrow$ DesignEntity to pull exact register addresses, reset values, access policies, and port widths straight into its prompt, and checks VerifiedExperience for matching interface patterns. Before a new TestCase node is added to the graph, it must pass the full production semantic and simulation validator (not just schema or syntax checks) [5], [6].
 * When Reviewing a Testcase: The Independent Critic checks that the TestCase traces cleanly back to a VPlanItem and Requirement, verifies that oracle_basis uses an independent reference (like a golden model or RAL mirror rather than reading internal RTL signals [2], [15]), confirms that mismatches trigger hard test errors rather than print-only warnings [2], and checks Current(r, s) freshness.
 
 ## 5. Practical Four-Part Validation Checklist
