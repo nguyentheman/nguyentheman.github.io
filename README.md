@@ -1,7 +1,7 @@
-# Policy-HITL Verify
+# Open Community Research
 
-This repository hosts the public manuscript for the Policy-Driven, Human-in-the-Loop Verification Planning research topic.
+The homepage is a research index. Keep each real paper on its own Markdown page under `papers/` and add it to the homepage with a short summary, topic, and status.
 
-The proposed OpenTitan UART experiment is ongoing and has not been validated. The manuscript reports no validated results from that experiment; findings from other work are attributed to their cited sources. The implemented deterministic slice uses only Python's standard library; cloud services listed in the paper are architecture alternatives, not tools used in the project experiment.
+Every published paper should include a byline, an explicit experimental-status notice, and IEEE-numbered references to public sources. Distinguish project results from findings reported by cited sources, and use only free/open-source tools for project experiments.
 
-The site uses GitHub Pages with Jekyll and the Minima theme. The landing page contains the manuscript and its IEEE-style references.
+The site uses GitHub Pages with Jekyll and the Minima theme. `papers/sample-report.md` is a layout mockup, not a real study; it contains no research evidence and must not be cited or represented as research.
