@@ -1,0 +1,6 @@
+title: Policy-HITL Verify
+description: An ongoing research draft on policy-driven, human-in-the-loop verification planning.
+theme: minima
+markdown: kramdown
+kramdown:
+  input: GFM
