@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Policy-HITL knowledge-base graph relationships</title>
+  <desc id="desc">Requirements connect to design entities with SPECIFIES, vPlan items connect to requirements with COVERS, test cases connect to vPlan items with IMPLEMENTS and design entities with OBSERVES, review findings flag reviewable records, and artifact hashes track dependencies.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526579"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a33b3b"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #182536; }
+      .title { font-size: 25px; font-weight: 700; }
+      .head { font-size: 18px; font-weight: 700; }
+      .body { font-size: 14px; fill: #33475b; }
+      .edge-label { font-size: 14px; font-weight: 700; fill: #30455d; }
+      .box { stroke-width: 2; rx: 12; }
+      .arrow { fill: none; stroke: #526579; stroke-width: 2.5; marker-end: url(#arrow); }
+      .review { fill: none; stroke: #a33b3b; stroke-width: 2.5; stroke-dasharray: 8 6; marker-end: url(#arrow-red); }
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#ffffff"/>
+  <text class="title" x="600" y="38" text-anchor="middle">Knowledge Base Graph: nodes and relationships</text>
+
+  <rect class="box" x="55" y="95" width="270" height="92" fill="#eaf3ff" stroke="#3569a8"/>
+  <text class="head" x="190" y="132" text-anchor="middle">Requirement</text>
+  <text class="body" x="190" y="158" text-anchor="middle">Stable ID and source wording</text>
+
+  <rect class="box" x="465" y="95" width="270" height="92" fill="#eef7f1" stroke="#398052"/>
+  <text class="head" x="600" y="132" text-anchor="middle">DesignEntity</text>
+  <text class="body" x="600" y="158" text-anchor="middle">RTL / CSR fact and provenance</text>
+
+  <rect class="box" x="875" y="95" width="270" height="92" fill="#f4efff" stroke="#6855a5"/>
+  <text class="head" x="1010" y="132" text-anchor="middle">VerifiedExperience</text>
+  <text class="body" x="1010" y="158" text-anchor="middle">Optional, verifier-gated memory</text>
+
+  <path class="arrow" d="M325 141 L465 141"/>
+  <rect x="352" y="113" width="88" height="25" rx="5" fill="#ffffff"/>
+  <text class="edge-label" x="396" y="131" text-anchor="middle">SPECIFIES</text>
+
+  <rect class="box" x="55" y="300" width="270" height="92" fill="#eaf7ef" stroke="#398052"/>
+  <text class="head" x="190" y="337" text-anchor="middle">VPlanItem</text>
+  <text class="body" x="190" y="363" text-anchor="middle">Proposed or approved testpoint</text>
+
+  <rect class="box" x="465" y="300" width="270" height="92" fill="#fff8df" stroke="#a27b17"/>
+  <text class="head" x="600" y="337" text-anchor="middle">TestCase</text>
+  <text class="body" x="600" y="363" text-anchor="middle">Runnable check and oracle</text>
+
+  <rect class="box" x="875" y="300" width="270" height="92" fill="#fff0f0" stroke="#a33b3b"/>
+  <text class="head" x="1010" y="328" text-anchor="middle">ReviewFinding</text>
+  <text class="body" x="1010" y="353" text-anchor="middle">Flags Requirement or</text>
+  <text class="body" x="1010" y="373" text-anchor="middle">VPlanItem / TestCase</text>
+
+  <path class="arrow" d="M190 300 L190 187"/>
+  <rect x="147" y="231" width="86" height="25" rx="5" fill="#ffffff"/>
+  <text class="edge-label" x="190" y="249" text-anchor="middle">COVERS</text>
+
+  <path class="arrow" d="M465 346 L325 346"/>
+  <rect x="354" y="318" width="82" height="25" rx="5" fill="#ffffff"/>
+  <text class="edge-label" x="395" y="336" text-anchor="middle">IMPLEMENTS</text>
+
+  <path class="arrow" d="M600 300 L600 187"/>
+  <rect x="552" y="231" width="96" height="25" rx="5" fill="#ffffff"/>
+  <text class="edge-label" x="600" y="249" text-anchor="middle">OBSERVES</text>
+
+  <path class="review" d="M875 346 L735 346"/>
+  <rect x="770" y="318" width="90" height="25" rx="5" fill="#ffffff"/>
+  <text class="edge-label" x="815" y="336" text-anchor="middle" fill="#a33b3b">FLAGS (example)</text>
+
+  <rect class="box" x="260" y="500" width="270" height="84" fill="#f3f6fa" stroke="#718096"/>
+  <text class="head" x="395" y="535" text-anchor="middle">Artifact</text>
+  <text class="body" x="395" y="560" text-anchor="middle">path + content hash</text>
+
+  <rect class="box" x="670" y="500" width="270" height="84" fill="#f3f6fa" stroke="#718096"/>
+  <text class="head" x="805" y="535" text-anchor="middle">Dependent artifact</text>
+  <text class="body" x="805" y="560" text-anchor="middle">freshness can be checked</text>
+
+  <path class="arrow" d="M530 542 L670 542"/>
+  <rect x="555" y="514" width="90" height="25" rx="5" fill="#ffffff"/>
+  <text class="edge-label" x="600" y="532" text-anchor="middle">DEPENDS_ON</text>
+</svg>

@@ -31,6 +31,10 @@ The lesson for verification teams is straightforward: let deterministic code han
 
 To work across different company IT rules and EDA toolchains, the system is designed as a five-layer skeleton. Each layer has a clear input/output contract so you can swap tools or models without rewriting the rest of the pipeline.
 
+![Proposed five-layer architecture: inputs flow through deterministic extraction and graph processing, separate Planner and Critic roles, and a human approval and runnability gate.](/assets/images/policy-hitl-architecture.svg)
+
+*Figure 1. Proposed Policy-HITL verification-planning architecture. The figure summarizes the layers described below; it does not represent a validated implementation.*
+
 | Layer | What It Does | Input / Output Contract | What You Can Swap by Policy |
 | --- | --- | --- | --- |
 | 1. Input & Figure Extraction | Parses PDF, Excel, Markdown, figures, RTL, and register maps into clean text, cropped images, and hardware tables. | In: Spec files, RTL, CSR maps. Out: Markdown/JSON + PNG figures + DesignEntity table. | CPU-only vs. GPU parsers; local offline Vision-Language Models (VLMs) vs. cloud APIs. |
@@ -111,6 +115,9 @@ Six directed edges connect these nodes:
 | DEPENDS_ON | Artifact \rightarrow Artifact | Stores (path, content_hash) pairs so any file edit automatically flags stale results. |
 | FLAGS | ReviewFinding \rightarrow Requirement \| VPlanItem \| TestCase | Attaches ambiguities, weak checks, or contradictions directly to the affected item for engineer review. |
 
+![Knowledge Base Graph showing Requirement, DesignEntity, VPlanItem, TestCase, ReviewFinding, optional VerifiedExperience, and artifact dependency relationships.](/assets/images/policy-hitl-knowledge-graph.svg)
+
+*Figure 2. Knowledge Base Graph nodes and relationships from the proposed architecture. VerifiedExperience is optional and verifier-gated.*
 
 ### 4.2 Keeping Results Fresh When Files Change
 

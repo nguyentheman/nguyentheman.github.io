@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Proposed Policy-HITL verification-planning architecture</title>
+  <desc id="desc">Specification, RTL and CSR, and an existing verification plan flow through input extraction and a deterministic graph engine. Separate Planner and Critic roles feed a human approval and runnability gate.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526579"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #182536; }
+      .title { font-size: 25px; font-weight: 700; }
+      .head { font-size: 19px; font-weight: 700; }
+      .body { font-size: 15px; fill: #33475b; }
+      .box { stroke-width: 2; rx: 12; }
+      .arrow { fill: none; stroke: #526579; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text class="title" x="600" y="38" text-anchor="middle">Proposed five-layer planning architecture</text>
+
+  <rect class="box" x="55" y="65" width="320" height="78" fill="#f3f6fa" stroke="#718096"/>
+  <text class="head" x="215" y="96" text-anchor="middle">Specifications and figures</text>
+  <text class="body" x="215" y="121" text-anchor="middle">PDF, Excel, Markdown</text>
+
+  <rect class="box" x="440" y="65" width="320" height="78" fill="#f3f6fa" stroke="#718096"/>
+  <text class="head" x="600" y="96" text-anchor="middle">RTL and CSR sources</text>
+  <text class="body" x="600" y="121" text-anchor="middle">Design and register facts</text>
+
+  <rect class="box" x="825" y="65" width="320" height="78" fill="#f3f6fa" stroke="#718096"/>
+  <text class="head" x="985" y="96" text-anchor="middle">Existing verification plan</text>
+  <text class="body" x="985" y="121" text-anchor="middle">User-written vPlan</text>
+
+  <path class="arrow" d="M215 143 L405 190"/>
+  <path class="arrow" d="M600 143 L600 190"/>
+  <path class="arrow" d="M985 143 L795 190"/>
+
+  <rect class="box" x="160" y="190" width="880" height="88" fill="#eaf3ff" stroke="#3569a8"/>
+  <text class="head" x="600" y="225" text-anchor="middle">1. Input and figure extraction</text>
+  <text class="body" x="600" y="252" text-anchor="middle">Markdown / JSON, figures, and DesignEntity records</text>
+
+  <path class="arrow" d="M600 278 L600 330"/>
+  <rect class="box" x="160" y="330" width="880" height="90" fill="#f0edff" stroke="#6855a5"/>
+  <text class="head" x="600" y="366" text-anchor="middle">2. Deterministic graph engine</text>
+  <text class="body" x="600" y="394" text-anchor="middle">Stable IDs, coverage, content hashes, and pass / fail gates</text>
+
+  <path class="arrow" d="M425 420 L320 485"/>
+  <path class="arrow" d="M775 420 L880 485"/>
+  <rect class="box" x="100" y="485" width="440" height="100" fill="#eaf7ef" stroke="#398052"/>
+  <text class="head" x="320" y="522" text-anchor="middle">3. Planner / Mapper</text>
+  <text class="body" x="320" y="550" text-anchor="middle">Map the vPlan; draft missing items</text>
+
+  <rect class="box" x="660" y="485" width="440" height="100" fill="#fff4e5" stroke="#b37a22"/>
+  <text class="head" x="880" y="522" text-anchor="middle">4. Independent Critic</text>
+  <text class="body" x="880" y="550" text-anchor="middle">Audit gaps, contradictions, and weak checks</text>
+
+  <path class="arrow" d="M320 585 L425 640"/>
+  <path class="arrow" d="M880 585 L775 640"/>
+  <rect class="box" x="160" y="640" width="880" height="92" fill="#fff8df" stroke="#a27b17"/>
+  <text class="head" x="600" y="676" text-anchor="middle">5. Human approval and runnability gate</text>
+  <text class="body" x="600" y="705" text-anchor="middle">Approve vPlan changes; run semantic and simulation checks</text>
+</svg>
