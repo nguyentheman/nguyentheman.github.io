@@ -13,11 +13,11 @@ Research notes and papers from `nguyentheman`, organized by topic and published 
 
 **Short name:** Policy-HITL Verify
 
-**Status:** Ongoing; the proposed OpenTitan UART experiment is not yet validated.
+**Status:** Deterministic first-layer experiments complete; full UART behavioral verification remains in progress.
 
-A proposed architecture for specification-grounded verification planning, deterministic knowledge-graph tracking, independent review, and human approval.
+A proposed architecture for specification-grounded verification planning, deterministic knowledge-graph tracking, independent review, and human approval. The curated baseline links 21 of 24 requirements to an approved mapping; no RTL/UVM simulation has been run.
 
-[Read the paper](papers/policy-hitl-verification/)
+[Read the paper](papers/policy-hitl-verification/) · [Experimental status and results](papers/policy-hitl-verification/experimental-status/)
 
 ### Sample report — layout mockup only
 
