@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Experimental status: OpenTitan UART deterministic first layer
+title: "Experimental status: OpenTitan UART deterministic first layer"
 permalink: /papers/policy-hitl-verification/experimental-status/
 ---
 
