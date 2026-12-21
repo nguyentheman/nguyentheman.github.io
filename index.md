@@ -13,19 +13,13 @@ Research notes and papers from `nguyentheman`, organized by topic and published 
 
 **Short name:** Policy-HITL Verify
 
-**Status:** Deterministic first-layer experiments complete; full UART behavioral verification remains in progress.
+**Status:** Controlled review experiments and directed UART RTL smoke tests reported; full verification remains in progress.
 
-A proposed architecture for specification-grounded verification planning, deterministic knowledge-graph tracking, independent review, and human approval. The curated baseline links 21 of 24 requirements to an approved mapping; no RTL/UVM simulation has been run.
+A proposed architecture for specification-grounded verification planning, deterministic knowledge-graph tracking, independent review, and human approval. The experiment report shows the goals, results, changes, and remaining work.
 
-[Read the paper](papers/policy-hitl-verification/) · [Experimental status and results](papers/policy-hitl-verification/experimental-status/)
+[Experimental plan and results](papers/policy-hitl-verification/experimental-status/) · [Read the architecture paper](papers/policy-hitl-verification/)
 
-### Sample report — layout mockup only
-
-**Status:** Not research; contains no evidence, measurements, or conclusions.
-
-This placeholder demonstrates how a future paper page could be structured. It is not a second research paper and must not be cited or treated as a result.
-
-[View the mockup](papers/sample-report/)
+The architecture paper's status notice predates the RTL smoke tests; use the experiment report for the current status.
 
 ## Publication principles
 
